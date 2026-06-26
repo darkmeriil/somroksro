@@ -22,7 +22,7 @@
             --accent:     #1a3a2a;
             --accent-mid: #2d5c42;
             --accent-lt:  #e8f0eb;
-            --rule:       rgba(15,15,14,0.12);
+            --rule:        rgba(15,15,14,0.12);
             --font-display: 'Cormorant Garamond', Georgia, serif;
             --font-body:    'Inter', system-ui, sans-serif;
         }
@@ -652,10 +652,6 @@
                     <p class="info-block-label">SK NACE</p>
                     <p class="info-block-value">6920 — Účtovnícke a audítorské činnosti, vedenie účtovných kníh; daňové poradenstvo</p>
                 </div>
-                <div class="info-block reveal" style="transition-delay: 0.25s;">
-                    <p class="info-block-label">Historický názov</p>
-                    <p class="info-block-value">ANYXA s.r.o.<br /><span style="font-size: 0.82rem; opacity: 0.55;">(platné do 6. 2. 2020)</span></p>
-                </div>
             </div>
         </div>
     </section>
@@ -674,7 +670,7 @@
                 <div class="contact-detail reveal" style="transition-delay: 0.1s;">
                     <div class="contact-row">
                         <span class="contact-row-label">E-mail</span>
-                        <a href="mailto:info@somrok.sk" class="contact-row-value contact-email">info@somrok.sk</a>
+                        <span id="secure-email-target">Načítavam kontakt...</span>
                     </div>
                     <div class="contact-row">
                         <span class="contact-row-label">Adresa</span>
@@ -697,12 +693,15 @@
     <footer>
         <div class="footer-inner">
             <span class="footer-logo">SOMROK</span>
-            <span class="footer-copy">© 2025 SOMROK s. r. o. Všetky práva vyhradené.</span>
+            <span class="footer-copy">© <span id="year">2026</span> SOMROK s. r. o. Všetky práva vyhradené.</span>
             <span class="footer-made">Vytvoril <strong>RZeon</strong></span>
         </div>
     </footer>
 
     <script>
+        // Dynamické nastavenie aktuálneho roka v pätičke
+        document.getElementById('year').textContent = new Date().getFullYear();
+
         // Navbar scroll effect
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
@@ -722,11 +721,21 @@
 
         revealEls.forEach(el => observer.observe(el));
 
-        // Trigger hero elements immediately
+        // Trigger hero elements immediately & load safe email address
         window.addEventListener('load', () => {
             document.querySelectorAll('#hero .reveal').forEach(el => {
                 el.classList.add('visible');
             });
+
+            // Bezpečná injekcia e-mailu po načítaní stránky
+            const user = "info";
+            const domain = "somroksro.sk";
+            const fullEmail = user + "@" + domain;
+            const target = document.getElementById('secure-email-target');
+            
+            if (target) {
+                target.innerHTML = `<a href="mailto:${fullEmail}" class="contact-row-value contact-email">${fullEmail}</a>`;
+            }
         });
     </script>
 
